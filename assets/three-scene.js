@@ -27,7 +27,7 @@ const canvas   = document.getElementById('three-canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping         = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 0.82;
 renderer.outputColorSpace    = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled   = true;
 renderer.shadowMap.type      = THREE.PCFSoftShadowMap;
@@ -42,24 +42,24 @@ camera.position.set(4.5, 1.6, 4.5);
 camera.lookAt(0, 0.4, 0);
 
 // ─── lights ────────────────────────────────────────────────────────────
-scene.add(new THREE.AmbientLight(0xfff0e0, 0.3));
+scene.add(new THREE.AmbientLight(0xfff0e0, 0.14));
 
-const keyLight = new THREE.DirectionalLight(0xfff5e0, 2.2);
+const keyLight = new THREE.DirectionalLight(0xfff5e0, 1.5);
 keyLight.position.set(-3.5, 5, 3);
 keyLight.castShadow = true;
 keyLight.shadow.mapSize.set(2048, 2048);
 Object.assign(keyLight.shadow.camera, { near:0.5, far:20, left:-5, right:5, top:5, bottom:-5 });
 scene.add(keyLight);
 
-const fillLight = new THREE.DirectionalLight(0x99aaff, 0.75);
+const fillLight = new THREE.DirectionalLight(0x8899cc, 0.35);
 fillLight.position.set(5, 2, -2);
 scene.add(fillLight);
 
-const rimLight = new THREE.DirectionalLight(0xff2200, 0.5);
+const rimLight = new THREE.DirectionalLight(0xff1a00, 0.45);
 rimLight.position.set(0, 4, -7);
 scene.add(rimLight);
 
-scene.add(new THREE.HemisphereLight(0x111111, 0x222222, 0.45));
+scene.add(new THREE.HemisphereLight(0x0a0a0a, 0x111111, 0.18));
 
 // Ground plane (glossy dark concrete)
 const ground = new THREE.Mesh(
@@ -74,7 +74,9 @@ scene.add(ground);
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 
-const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.4, 0.55, 0.82);
+// Threshold haut + strength faible : seuls les émissifs (LEDs, feux) glow,
+// la carrosserie ne "crame" plus
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.22, 0.45, 0.92);
 composer.addPass(bloom);
 
 // Chromatic aberration
@@ -272,13 +274,17 @@ gltfLoader.load(
       const n    = child.name.toLowerCase();
       const mats = Array.isArray(child.material) ? child.material : [child.material];
 
-      // Body → Rosso Corsa
+      // Atténuer les reflets de l'environnement studio (sinon tout brille / délave)
+      mats.forEach(m => { if (m.envMapIntensity !== undefined) m.envMapIntensity = 0.4; });
+
+      // Body → Rosso Corsa profond (moins métallique = couleur plus pleine, moins "miroir")
       if (n === 'body') {
         mats.forEach(m => {
-          m.color     = new THREE.Color(0xc8102e);
-          m.metalness = 0.85;
-          m.roughness = 0.08;
-          if (m.clearcoat !== undefined) { m.clearcoat = 1; m.clearcoatRoughness = 0.05; }
+          m.color     = new THREE.Color(0xb00d20);
+          m.metalness = 0.55;
+          m.roughness = 0.28;
+          m.envMapIntensity = 0.55;
+          if (m.clearcoat !== undefined) { m.clearcoat = 1; m.clearcoatRoughness = 0.12; }
         });
       }
 
@@ -293,12 +299,12 @@ gltfLoader.load(
         });
       }
 
-      // LEDs → emissive
+      // LEDs → emissive (calmé pour éviter le halo)
       if (n === 'leds') {
-        mats.forEach(m => { m.emissive = new THREE.Color(0xffc060); m.emissiveIntensity = 2.0; });
+        mats.forEach(m => { m.emissive = new THREE.Color(0xffd080); m.emissiveIntensity = 1.2; });
       }
       if (n === 'lights_red') {
-        mats.forEach(m => { m.emissive = new THREE.Color(0xff1a00); m.emissiveIntensity = 1.5; });
+        mats.forEach(m => { m.emissive = new THREE.Color(0xff1a00); m.emissiveIntensity = 0.9; });
       }
 
       const stageIdx = stageForMesh(child.name);
