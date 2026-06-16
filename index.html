@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferrari F8 Tributo — Genesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=8">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<!-- NAV -->
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <span class="logo-star">▲</span>
+      <span class="logo-text"><span class="brand">Ferrari</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#genesis">Genesi</a></li>
+      <li><a href="#specs">Specifiche</a></li>
+      <li><a href="#config">Configurazione</a></li>
+      <li><a href="#contact">Riservare</a></li>
+    </ul>
+    <button class="nav-cta">RISERVA UNA VISITA</button>
+  </div>
+</nav>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<!-- HERO LANDING -->
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="dot"></span> EDIZIONE LIMITATA · 350 ESEMPLARI · 2026
+    </div>
+    <h1 class="hero-title">
+      <span class="hero-line">F8</span>
+      <span class="hero-line italic">Tributo</span>
+    </h1>
+    <p class="hero-tagline">
+      Pas une voiture. <em>Un hommage</em> — au V8 qui a écrit Maranello.
+    </p>
+    <div class="hero-foot">
+      <div class="scroll-indicator">
+        <span>SCROLLER POUR ASSEMBLER</span>
+        <div class="scroll-line"></div>
+      </div>
+      <div class="hero-spec-mini">
+        <div><span class="num">720</span><span class="unit">cv</span></div>
+        <div><span class="num">2.9</span><span class="unit">s · 0-100</span></div>
+        <div><span class="num">340</span><span class="unit">km/h</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<!-- GENESI — sticky stage avec scène 3D Three.js -->
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section id="genesis" class="genesis">
+  <div class="genesis-track">
+    <div class="genesis-stage">
+      <div class="stage-bg"></div>
+      <canvas id="three-canvas"></canvas>
+      <div id="three-loader" class="three-loader">
+        <div class="loader-spinner"></div>
+        <span>Caricamento del modello 3D...</span>
+      </div>
+
+      <div class="stage-caption">
+        <div class="caption-step">
+          <span class="step-num">01</span>
+          <span class="step-tot">/08</span>
+        </div>
+        <div class="caption-text">
+          <h2 class="caption-title" data-cap="0"><em>Il silenzio</em>.</h2>
+          <h2 class="caption-title hidden" data-cap="1">L'ossatura.</h2>
+          <h2 class="caption-title hidden" data-cap="2"><em>Il cuore</em>.</h2>
+          <h2 class="caption-title hidden" data-cap="3">L'appoggio.</h2>
+          <h2 class="caption-title hidden" data-cap="4">La caduta.</h2>
+          <h2 class="caption-title hidden" data-cap="5"><em>Il cavallino</em>.</h2>
+          <h2 class="caption-title hidden" data-cap="6">La coda.</h2>
+          <h2 class="caption-title hidden" data-cap="7">Eccola.</h2>
+
+          <p class="caption-body" data-cap="0">Avant Maranello, l'attente. La terre rouge d'Émilie, et un cheval qui n'a pas encore couru.</p>
+          <p class="caption-body hidden" data-cap="1">Châssis aluminium, soudures à la main, géométrie pensée pour rester debout à 340. <em>La structure du courage</em>.</p>
+          <p class="caption-body hidden" data-cap="2">V8 biturbo, 3,9 litres, 720 chevaux. Une mécanique née sur les pistes de Fiorano, jamais ailleurs.</p>
+          <p class="caption-body hidden" data-cap="3">Pirelli P Zero, étriers carbone-céramique, jantes forgées. Le contact avec le tarmac n'est jamais une coïncidence.</p>
+          <p class="caption-body hidden" data-cap="4"><em>Rosso Corsa</em>. La robe descend, ailerons actifs, prises NACA ouvertes. La beauté est aérodynamique.</p>
+          <p class="caption-body hidden" data-cap="5">Trois-quarts, museau en pointe, signature LED. Le cheval cabré veille sur le capot.</p>
+          <p class="caption-body hidden" data-cap="6">Diffuseur extrême, double échappement, aileron flottant. <em>On ne la regarde que de devant</em>.</p>
+          <p class="caption-body hidden" data-cap="7">720 chevaux. Maranello, depuis 1947. <em>Il cavallino rampante</em> a un nouveau corps.</p>
+        </div>
+      </div>
+
+      <div class="stage-progress">
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="progress-steps">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<!-- SPECS -->
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section id="specs" class="specs">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Specifiche <span class="italic">tecniche</span>.</h2>
+    <p class="section-sub">Chaque chiffre est le résultat de soixante-dix-neuf ans de course.</p>
+  </div>
+
+  <div class="specs-grid">
+    <div class="spec-card">
+      <div class="spec-label">Moteur</div>
+      <div class="spec-value">V8 <span class="thin">biturbo</span></div>
+      <div class="spec-detail">3 902 cm³ · 90° · arrière central</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">Puissance</div>
+      <div class="spec-value">720<span class="thin">cv</span></div>
+      <div class="spec-detail">à 8 000 tr/min</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">Couple</div>
+      <div class="spec-value">770<span class="thin">Nm</span></div>
+      <div class="spec-detail">à 3 250 tr/min</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">0 → 100</div>
+      <div class="spec-value">2.9<span class="thin">s</span></div>
+      <div class="spec-detail">Launch Control</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">V max</div>
+      <div class="spec-value">340<span class="thin">km/h</span></div>
+      <div class="spec-detail">homologuée piste · Fiorano test</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">Poids à sec</div>
+      <div class="spec-value">1 435<span class="thin">kg</span></div>
+      <div class="spec-detail">rapport poids/puissance 1,99 kg/cv</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">Transmission</div>
+      <div class="spec-value">7G<span class="thin">-F1 DCT</span></div>
+      <div class="spec-detail">double embrayage · palettes carbone</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-label">Freinage</div>
+      <div class="spec-value">CCM<span class="thin"> Brembo</span></div>
+      <div class="spec-detail">carbone-céramique · 398 mm</div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<!-- CONFIG -->
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section id="config" class="config">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Tre <span class="italic">scelte</span>. Una vita.</h2>
+    <p class="section-sub">Les options ne sont pas dans la liste. La liste est l'option.</p>
+  </div>
+
+  <div class="config-cards">
+    <div class="config-card">
+      <div class="card-header">
+        <span class="card-tag">CHIUSA</span>
+        <h3>Coupé</h3>
+      </div>
+      <div class="card-price"><span class="price-from">À partir de</span><span class="price-num">283 000 €</span></div>
+      <ul class="card-features">
+        <li>V8 biturbo 720 cv route</li>
+        <li>Sellerie cuir Frau noir</li>
+        <li>Pack carbone extérieur</li>
+        <li>Jantes forgées 20"</li>
+        <li>Système JBL Professional</li>
+      </ul>
+      <button class="card-cta">CONFIGURARE</button>
+    </div>
+
+    <div class="config-card featured">
+      <div class="card-ribbon">SCUDERIA</div>
+      <div class="card-header">
+        <span class="card-tag">PERFORMANCE</span>
+        <h3>Pista</h3>
+      </div>
+      <div class="card-price"><span class="price-from">À partir de</span><span class="price-num">348 000 €</span></div>
+      <ul class="card-features">
+        <li>V8 biturbo 720 cv homologué piste</li>
+        <li>Sièges baquets carbone</li>
+        <li>Harnais 6 points</li>
+        <li>Aileron col-de-cygne fixe</li>
+        <li>Numéro de série gravé bandeau</li>
+        <li>Livrée Scuderia tricolore</li>
+      </ul>
+      <button class="card-cta">CONFIGURARE</button>
+    </div>
+
+    <div class="config-card">
+      <div class="card-header">
+        <span class="card-tag">SU MISURA</span>
+        <h3>Atelier</h3>
+      </div>
+      <div class="card-price"><span class="price-from">À partir de</span><span class="price-num">410 000 €</span></div>
+      <ul class="card-features">
+        <li>Programme Tailor Made</li>
+        <li>Choix d'atelier 12 mois</li>
+        <li>Sellerie pelle italienne au choix</li>
+        <li>Couleur unique sur demande</li>
+        <li>Visite Maranello offerte</li>
+      </ul>
+      <button class="card-cta">PRENDERE CONTATTO</button>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<!-- CONTACT -->
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<section id="contact" class="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Une visite. <span class="italic">À Maranello.</span></h2>
+      <p class="contact-body">
+        Le Cavallino ne se commande pas. Il se mérite. Notre Brand Concierge vous reçoit en privé à Maranello, deux heures dans l'usine — vous, la machine, et le silence de Via Abetone Inferiore.
+      </p>
+      <div class="contact-meta">
+        <div><span class="meta-label">Délai de livraison</span><span class="meta-value">18 mois</span></div>
+        <div><span class="meta-label">Acompte</span><span class="meta-value">30 %</span></div>
+        <div><span class="meta-label">Réservation valable</span><span class="meta-value">72 heures</span></div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <form class="contact-form">
+        <label>
+          <span>Nom</span>
+          <input type="text" placeholder="—">
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" placeholder="—">
+        </label>
+        <label>
+          <span>Téléphone</span>
+          <input type="tel" placeholder="—">
+        </label>
+        <label>
+          <span>Configuration souhaitée</span>
+          <select>
+            <option>Pista — Scuderia</option>
+            <option>Coupé</option>
+            <option>Atelier — Tailor Made</option>
+          </select>
+        </label>
+        <button type="button" class="form-cta">RÉSERVER MA VISITE</button>
+        <p class="form-fine">En soumettant, vous acceptez d'être recontacté sous 24h ouvrées par notre concierge.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<!-- FOOTER -->
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="logo">
+      <span class="logo-star">▲</span>
+      <span class="logo-text"><span class="brand">Ferrari</span></span>
+    </div>
+    <p class="footer-tag"><em>Sangue italiano.</em></p>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 · Concept design · Maranello</span>
+    <span class="footer-credit">Démo scroll 3D — concept Herman Vanel</span>
+  </div>
+</footer>
+
+<script src="assets/script.js?v=8"></script>
+<script type="module" src="assets/three-scene.js?v=8"></script>
+</body>
+</html>
